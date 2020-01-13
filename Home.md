@@ -69,12 +69,12 @@ Configure standalone xml
 
 Go to {{keycloak folder}}/standalone/configuration
 Open Standalone.xml and make following changes
-2.1 Add a driver for postgres(Or your database)
+#### Add a driver for postgres(Or your database)
 
 <driver  name="postgresql"  module="org.postgresql">
 <xa-datasource-class>org.postgresql.xa.PGXADataSource</xa-datasource-class>
 </driver>
-2.2 Change the datasource properties
+#### Change the datasource properties
 
 <datasource  jndi-name="java:jboss/datasources/KeycloakDS"  pool-name="KeycloakDS"  enabled="true"  use-java-context="true">
 <connection-url>jdbc:postgresql://<Host>:<Port>/{{database_name}}</connection-url>
@@ -88,7 +88,7 @@ Open Standalone.xml and make following changes
 </security>
 </datasource>
 
-2.3 Register the datasource
+#### Register the datasource
 
 While registering change the schema name if you want.
 
@@ -102,7 +102,7 @@ While registering change the schema name if you want.
 <property  name="schema"  value="public"/>
 </properties>
 </provider>
-2.4 Change network configuration
+#### Change network configuration
 
 Inet address for both public and management profile to access it remotely
 <interfaces>
@@ -118,7 +118,7 @@ Default ports from 8080 -> 80 and 8443 -> 443 to not give ports at time of acces
 <socket-binding  name="http"  port="${jboss.http.port:80}"/>
 
 <socket-binding  name="https"  port="${jboss.https.port:443}"/>
-2.5 Adding a SSL certificate to Keycloak
+#### Adding a SSL certificate to Keycloak
 
 Here we will give the keystore we created to keycloak
 
